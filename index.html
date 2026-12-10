@@ -3,439 +3,606 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Payment Checkout — USDC (Polygon)</title>
+  <title>Complete Your Payment</title>
   <style>
     :root {
-      --bg: #f3f6f5;
-      --card: #ffffff;
-      --navy: #0a2239;
-      --green: #0f766e;
-      --green-dark: #115e59;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #cbd5e1;
-      --radius: 14px;
+      --bg: #0b1120;
+      --card: #111827;
+      --surface: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
     }
 
-    * {
-      box-sizing: border-box;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      margin: 0;
-      padding: 24px 16px;
-      background: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #172554 0%, var(--bg) 60%);
       color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
     }
 
-    .card {
-      max-width: 560px;
-      margin: 0 auto;
+    .container {
+      width: 100%;
+      max-width: 460px;
       background: var(--card);
-      border-radius: var(--radius);
-      padding: 28px;
-      box-shadow: 0 12px 32px rgba(10, 34, 57, 0.08);
-      border-top: 6px solid var(--navy);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px 20px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(59, 130, 246, 0.15);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      letter-spacing: 0.3px;
     }
 
     h1 {
-      margin: 0 0 6px;
-      font-size: 1.45rem;
-      color: var(--navy);
+      font-size: 21px;
+      font-weight: 700;
+      margin-bottom: 6px;
     }
 
     .subtitle {
-      margin: 0 0 20px;
-      font-size: 0.92rem;
       color: var(--muted);
+      font-size: 13.5px;
     }
 
-    .summary {
-      background: #f8fafc;
+    .summary-box {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px 16px;
+      border-radius: 14px;
+      padding: 16px;
       margin-bottom: 18px;
-      font-size: 0.92rem;
     }
 
-    .summary p {
-      margin: 6px 0;
+    .amount-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
     }
 
-    .steps-box {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--navy);
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin-bottom: 18px;
-      font-size: 0.86rem;
+    .amount-label {
+      color: var(--muted);
+      font-size: 13px;
     }
 
-    .steps-box ol {
-      margin: 6px 0 0 18px;
-      padding: 0;
+    .amount-value {
+      font-size: 26px;
+      font-weight: 800;
+      color: #fff;
     }
 
-    .steps-box li {
-      margin: 4px 0;
-    }
-
-    .wallet-box {
-      background: #f0fdf4;
-      border: 1px solid #86efac;
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
-    }
-
-    .wallet-box span {
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--green-dark);
-    }
-
-    .wallet-box code {
-      display: block;
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
       margin-top: 6px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--navy);
-      word-break: break-all;
+    }
+
+    .meta-row span:first-child { color: var(--muted); }
+    .meta-row span:last-child { font-weight: 600; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    select {
+      width: 100%;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 14px;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+    }
+
+    select:focus { border-color: var(--accent); }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
     }
 
     .btn {
       width: 100%;
-      padding: 13px 16px;
       border: none;
-      border-radius: 8px;
-      font-size: 0.98rem;
-      font-weight: 600;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 15px;
+      font-weight: 700;
       cursor: pointer;
-      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: transform 0.08s ease, background 0.15s ease;
     }
 
+    .btn:active { transform: scale(0.99); }
+
     .btn-primary {
-      background: var(--green);
+      background: var(--accent);
       color: #fff;
     }
 
-    .btn-primary:hover {
-      background: var(--green-dark);
-    }
+    .btn-primary:hover { background: var(--accent-hover); }
 
     .btn-secondary {
-      background: #e2e8f0;
-      color: var(--navy);
-    }
-
-    .btn-secondary:hover {
-      background: #cbd5e1;
-    }
-
-    .btn-outline {
-      background: #fff;
-      color: var(--navy);
-      border: 1px solid var(--navy);
-    }
-
-    .btn-outline:hover {
-      background: #f8fafc;
-    }
-
-    .qr-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      background: #f8fafc;
+      background: var(--surface);
+      color: var(--text);
       border: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    .btn-secondary:hover { border-color: #64748b; }
+
+    .status-banner {
+      display: none;
+      padding: 12px 14px;
       border-radius: 10px;
-      padding: 16px;
+      font-size: 13px;
+      line-height: 1.45;
+      margin-bottom: 16px;
+      word-break: break-word;
+    }
+
+    .status-info {
+      display: block;
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      color: #93c5fd;
+    }
+
+    .status-success {
+      display: block;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+    }
+
+    .status-error {
+      display: block;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
       margin: 18px 0;
     }
 
-    .qr-wrap canvas {
-      background: #fff;
-      padding: 8px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      border-bottom: 1px solid var(--border);
     }
 
-    .qr-caption {
-      margin-top: 8px;
-      font-size: 0.8rem;
-      color: var(--muted);
+    .divider span { padding: 0 10px; }
+
+    .manual-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
       text-align: center;
     }
 
-    .tx-section {
-      margin-top: 18px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
+    .qr-wrap {
+      background: #ffffff;
+      padding: 10px;
+      border-radius: 12px;
+      display: inline-block;
+      margin-bottom: 12px;
     }
 
-    .tx-section label {
+    .qr-wrap img {
       display: block;
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--navy);
+      width: 170px;
+      height: 170px;
+    }
+
+    .address-label {
+      font-size: 12px;
+      color: var(--muted);
       margin-bottom: 6px;
     }
 
-    .tx-section input {
-      width: 100%;
-      padding: 10px 12px;
+    .address-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg);
       border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .address-text {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: #e2e8f0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+      text-align: left;
+    }
+
+    .copy-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .warning-note {
+      margin-top: 12px;
+      font-size: 12px;
+      color: #fbbf24;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.25);
       border-radius: 8px;
-      font-size: 0.92rem;
+      padding: 8px 10px;
+      line-height: 1.4;
     }
 
-    .status {
-      margin-top: 14px;
-      padding: 11px 13px;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      display: none;
-      word-break: break-word;
-      font-weight: 600;
-    }
-
-    .status.ok {
-      display: block;
-      background: #ecfdf5;
-      color: #065f46;
-      border: 1px solid #a7f3d0;
-    }
-
-    .status.err {
-      display: block;
-      background: #fef2f2;
-      color: #991b1b;
-      border: 1px solid #fecaca;
+    .footer {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 11.5px;
+      color: var(--muted);
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>Complete Your Payment</h1>
-    <p class="subtitle">Direct settlement in <strong>USDC</strong> on the <strong>Polygon</strong> network</p>
-
-    <div class="summary" id="summaryBox"></div>
-
-    <div class="steps-box">
-      <strong>How to pay:</strong>
-      <ol id="stepsList">
-        <li>Copy the recipient wallet address below or scan the QR code.</li>
-        <li>Select <strong>USDC</strong> on the <strong>Polygon</strong> network and send the exact amount shown above.</li>
-        <li>Paste your transaction hash below once sent so payment can be confirmed.</li>
-      </ol>
+  <div class="container">
+    <div class="header">
+      <div class="badge">Direct Stablecoin Settlement</div>
+      <h1>Complete Your Payment</h1>
+      <p class="subtitle">Select network & token to pay directly from your wallet</p>
     </div>
 
-    <div class="wallet-box">
-      <span>Recipient Wallet Address (USDC — Polygon):</span>
-      <code id="walletAddr">0x8Ab2be3B852d4CE29e86ecbD08E17AEdC8d7bB67</code>
+    <div class="summary-box">
+      <div class="amount-row">
+        <span class="amount-label">Amount Due</span>
+        <span class="amount-value" id="displayAmount">100.00 USDC</span>
+      </div>
+      <div class="meta-row">
+        <span>Reference</span>
+        <span id="displayRef">—</span>
+      </div>
+      <div class="meta-row" id="emailRow" style="display: none;">
+        <span>Client</span>
+        <span id="displayEmail">—</span>
+      </div>
+      <div class="meta-row">
+        <span>Selected Network</span>
+        <span id="displayNetwork">Polygon (POS)</span>
+      </div>
     </div>
 
-    <button type="button" class="btn btn-primary" id="copyAddrBtn">Copy Wallet Address</button>
-    <button type="button" class="btn btn-outline" id="copyAmountBtn">Copy Exact Amount</button>
-    <button type="button" class="btn btn-secondary" id="payNowBtn">Pay with Browser Wallet (If Connected)</button>
-
-    <div class="qr-wrap">
-      <canvas id="qrCanvas" width="196" height="196"></canvas>
-      <div class="qr-caption">Scan with a compatible wallet on <strong>Polygon</strong> to send <strong>USDC</strong></div>
+    <div class="grid-2">
+      <div>
+        <label class="field-label" for="networkSelect">Network</label>
+        <select id="networkSelect">
+          <option value="polygon" selected>Polygon (Recommended)</option>
+          <option value="arbitrum">Arbitrum One</option>
+          <option value="base">Base</option>
+          <option value="bsc">BNB Smart Chain</option>
+          <option value="ethereum">Ethereum (ERC-20)</option>
+        </select>
+      </div>
+      <div>
+        <label class="field-label" for="tokenSelect">Stablecoin</label>
+        <select id="tokenSelect">
+          <option value="USDC" selected>USDC</option>
+          <option value="USDT">USDT</option>
+        </select>
+      </div>
     </div>
 
-    <div class="tx-section">
-      <label for="txHashInput">Already sent? Paste Transaction Hash (optional):</label>
-      <input type="text" id="txHashInput" placeholder="0x..." />
-      <button type="button" class="btn btn-secondary" id="copyTxBtn">Copy Transaction Hash</button>
+    <div id="statusBanner" class="status-banner"></div>
+
+    <div class="actions">
+      <button type="button" class="btn btn-primary" id="web3PayBtn">
+        Pay Directly with Wallet
+      </button>
+      <a class="btn btn-secondary" id="deepLinkBtn" href="#">
+        Open in Mobile Wallet App
+      </a>
     </div>
 
-    <div class="status" id="statusBox"></div>
+    <div class="divider"><span>OR SCAN / TRANSFER MANUALLY</span></div>
+
+    <div class="manual-box">
+      <div class="qr-wrap">
+        <img id="qrImage" alt="Payment QR Code" />
+      </div>
+      <div class="address-label" id="addressLabel">Recipient Wallet Address (Polygon)</div>
+      <div class="address-row">
+        <div class="address-text" id="walletAddress">0x8Ab2be3B852d4CE29e86ecbD08E17AEdC8d7bB67</div>
+        <button type="button" class="copy-btn" id="copyBtn">Copy</button>
+      </div>
+      <div class="warning-note" id="networkWarning">
+        Send exact amount in <strong>USDC</strong> exclusively on the <strong>Polygon</strong> network.
+      </div>
+    </div>
+
+    <div class="footer">
+      Non-custodial peer-to-peer transfer &bull; Funds settle directly to merchant wallet
+    </div>
   </div>
 
   <script>
-    (function () {
-      const DESTINATION = "0x8Ab2be3B852d4CE29e86ecbD08E17AEdC8d7bB67";
-      const USDC_CONTRACT = "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359";
-      const CHAIN_HEX = "0x89";
+    const RECIPIENT = "0x8Ab2be3B852d4CE29e86ecbD08E17AEdC8d7bB67";
 
-      const params = new URLSearchParams(window.location.search);
-      const rawAmount = parseFloat(params.get("amount") || "100");
-      const amount = isNaN(rawAmount) || rawAmount <= 0 ? 100 : rawAmount;
-      const amountFmt = amount.toFixed(2);
-      const currency = (params.get("currency") || "USD").toUpperCase();
-      const ref = (params.get("ref") || "").trim();
-      const email = (params.get("email") || "").trim();
-      const amountUnits = BigInt(Math.round(amount * 1_000_000));
-
-      document.getElementById("copyAmountBtn").textContent = "Copy Amount (" + amountFmt + " USDC)";
-      document.getElementById("payNowBtn").textContent = "Pay " + amountFmt + " USDC with Browser Wallet";
-
-      const summaryBox = document.getElementById("summaryBox");
-      summaryBox.innerHTML =
-        "<p><strong>Amount Due:</strong> " + amountFmt + " " + currency + " (" + amountFmt + " USDC on Polygon)</p>" +
-        "<p><strong>Network:</strong> Polygon Mainnet (Chain ID 137)</p>" +
-        (ref ? "<p><strong>Reference / Invoice:</strong> " + ref + "</p>" : "") +
-        (email ? "<p><strong>Client Email:</strong> " + email + "</p>" : "");
-
-      const statusBox = document.getElementById("statusBox");
-      function setStatus(msg, isError) {
-        statusBox.textContent = msg;
-        statusBox.className = isError ? "status err" : "status ok";
-      }
-
-      function encodeErc20Transfer(toAddr, unitsBigInt) {
-        const cleanTo = toAddr.toLowerCase().replace(/^0x/, "").padStart(64, "0");
-        const hexAmt = unitsBigInt.toString(16).padStart(64, "0");
-        return "0xa9059cbb" + cleanTo + hexAmt;
-      }
-
-      function renderQr(data) {
-        const canvas = document.getElementById("qrCanvas");
-        const ctx = canvas.getContext("2d");
-        const size = 29;
-        const grid = Array.from({ length: size }, () => Array(size).fill(false));
-        const reserved = Array.from({ length: size }, () => Array(size).fill(false));
-
-        function finder(r0, c0) {
-          for (let r = -1; r <= 7; r++) {
-            for (let c = -1; c <= 7; c++) {
-              const rr = r0 + r, cc = c0 + c;
-              if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
-              reserved[rr][cc] = true;
-              const border = (r === 0 || r === 6) && c >= 0 && c <= 6;
-              const side = (c === 0 || c === 6) && r >= 0 && r <= 6;
-              const center = r >= 2 && r <= 4 && c >= 2 && c <= 4;
-              grid[rr][cc] = border || side || center;
-            }
-          }
+    const NETWORKS = {
+      polygon: {
+        name: "Polygon (POS)",
+        chainIdHex: "0x89",
+        chainIdDec: 137,
+        rpcUrls: ["https://polygon-rpc.com/"],
+        nativeCurrency: { name: "POL", symbol: "POL", decimals: 18 },
+        explorer: "https://polygonscan.com",
+        tokens: {
+          USDC: { address: "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359", decimals: 6 },
+          USDT: { address: "0xc2132D05D31c914a87C6611C10748AEb04B58e8F", decimals: 6 }
         }
-        finder(0, 0); finder(0, size - 7); finder(size - 7, 0);
-        for (let i = 8; i < size - 8; i++) {
-          grid[6][i] = i % 2 === 0; reserved[6][i] = true;
-          grid[i][6] = i % 2 === 0; reserved[i][6] = true;
+      },
+      arbitrum: {
+        name: "Arbitrum One",
+        chainIdHex: "0xa4b1",
+        chainIdDec: 42161,
+        rpcUrls: ["https://arb1.arbitrum.io/rpc"],
+        nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 },
+        explorer: "https://arbiscan.io",
+        tokens: {
+          USDC: { address: "0xaf88d065e77c8cC2239327C5EDb3A432268e5831", decimals: 6 },
+          USDT: { address: "0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9", decimals: 6 }
         }
-        const bytes = new TextEncoder().encode(data);
-        const bits = [];
-        const len = Math.min(bytes.length, 255);
-        for (let i = 7; i >= 0; i--) bits.push(((len >> i) & 1) === 1);
-        for (const b of bytes) for (let i = 7; i >= 0; i--) bits.push(((b >> i) & 1) === 1);
-
-        let idx = 0, dir = -1;
-        for (let col = size - 1; col > 0; col -= 2) {
-          if (col === 6) col = 5;
-          for (let count = 0; count < size; count++) {
-            const row = dir === -1 ? size - 1 - count : count;
-            for (let off = 0; off < 2; off++) {
-              const c = col - off;
-              if (!reserved[row][c]) {
-                let v = idx < bits.length ? bits[idx++] : ((row * 31 + c * 17 + idx++) % 3) === 0;
-                if ((row + c) % 2 === 0) v = !v;
-                grid[row][c] = v;
-              }
-            }
-          }
-          dir *= -1;
+      },
+      base: {
+        name: "Base",
+        chainIdHex: "0x2105",
+        chainIdDec: 8453,
+        rpcUrls: ["https://mainnet.base.org"],
+        nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 },
+        explorer: "https://basescan.org",
+        tokens: {
+          USDC: { address: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", decimals: 6 },
+          USDT: { address: "0xfde4C96c8593536E31F229EA8f37b2ADa2699bb2", decimals: 6 }
         }
-
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.fillStyle = "#0a2239";
-        const pad = 12, cell = (canvas.width - pad * 2) / size;
-        for (let r = 0; r < size; r++) {
-          for (let c = 0; c < size; c++) {
-            if (grid[r][c]) {
-              ctx.fillRect(Math.round(pad + c * cell), Math.round(pad + r * cell), Math.ceil(cell), Math.ceil(cell));
-            }
-          }
+      },
+      bsc: {
+        name: "BNB Smart Chain",
+        chainIdHex: "0x38",
+        chainIdDec: 56,
+        rpcUrls: ["https://bsc-dataseed.binance.org/"],
+        nativeCurrency: { name: "BNB", symbol: "BNB", decimals: 18 },
+        explorer: "https://bscscan.com",
+        tokens: {
+          USDC: { address: "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d", decimals: 18 },
+          USDT: { address: "0x55d398326f99059fF775485246999027B3197955", decimals: 18 }
+        }
+      },
+      ethereum: {
+        name: "Ethereum (ERC-20)",
+        chainIdHex: "0x1",
+        chainIdDec: 1,
+        rpcUrls: ["https://rpc.ankr.com/eth"],
+        nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 },
+        explorer: "https://etherscan.io",
+        tokens: {
+          USDC: { address: "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48", decimals: 6 },
+          USDT: { address: "0xdAC17F958D2ee523a2206206994597C13D831ec7", decimals: 6 }
         }
       }
+    };
 
-      renderQr(DESTINATION);
+    const params = new URLSearchParams(window.location.search);
+    const rawAmount = parseFloat(params.get("amount"));
+    const amount = !isNaN(rawAmount) && rawAmount > 0 ? rawAmount : 100.0;
+    const ref = params.get("ref") || "Direct Payment";
+    const email = params.get("email") || "";
+    const initialToken = (params.get("token") || "").toUpperCase();
+    const initialNet = (params.get("network") || "").toLowerCase();
 
-      document.getElementById("copyAddrBtn").addEventListener("click", async () => {
-        try {
-          await navigator.clipboard.writeText(DESTINATION);
-          setStatus("Recipient wallet address copied.", false);
-        } catch (_) {
-          setStatus("Copy the wallet address shown above.", true);
-        }
+    const networkSelect = document.getElementById("networkSelect");
+    const tokenSelect = document.getElementById("tokenSelect");
+    const statusBanner = document.getElementById("statusBanner");
+
+    if (NETWORKS[initialNet]) networkSelect.value = initialNet;
+    if (initialToken === "USDC" || initialToken === "USDT") tokenSelect.value = initialToken;
+
+    document.getElementById("displayRef").textContent = ref;
+    if (email) {
+      document.getElementById("emailRow").style.display = "flex";
+      document.getElementById("displayEmail").textContent = email;
+    }
+
+    function toBaseUnits(val, decimals) {
+      const fixed = val.toFixed(decimals);
+      const [whole, frac = ""] = fixed.split(".");
+      const padded = (frac + "0".repeat(decimals)).slice(0, decimals);
+      return BigInt(whole + padded);
+    }
+
+    function setStatus(type, html) {
+      statusBanner.className = "status-banner status-" + type;
+      statusBanner.innerHTML = html;
+    }
+
+    function updateUI() {
+      const netKey = networkSelect.value;
+      const tokenKey = tokenSelect.value;
+      const net = NETWORKS[netKey];
+      const token = net.tokens[tokenKey];
+
+      const formattedAmount = amount.toLocaleString("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
       });
 
-      document.getElementById("copyAmountBtn").addEventListener("click", async () => {
-        try {
-          await navigator.clipboard.writeText(amountFmt);
-          setStatus("Amount (" + amountFmt + ") copied.", false);
-        } catch (_) {
-          setStatus("Copy amount manually: " + amountFmt, true);
-        }
-      });
+      document.getElementById("displayAmount").textContent = `${formattedAmount} ${tokenKey}`;
+      document.getElementById("displayNetwork").textContent = net.name;
+      document.getElementById("addressLabel").textContent = `Recipient Wallet Address (${net.name})`;
+      document.getElementById("networkWarning").innerHTML =
+        `Send exact amount (<strong>${formattedAmount} ${tokenKey}</strong>) exclusively on the <strong>${net.name}</strong> network.`;
 
-      document.getElementById("payNowBtn").addEventListener("click", async () => {
-        if (!window.ethereum) {
-          setStatus(
-            "No browser wallet detected here. Use Copy Wallet Address or scan the QR code in your wallet on Polygon (USDC).",
-            true
-          );
-          return;
-        }
-        try {
-          const accounts = await window.ethereum.request({ method: "eth_requestAccounts" });
-          try {
-            await window.ethereum.request({
-              method: "wallet_switchEthereumChain",
-              params: [{ chainId: CHAIN_HEX }]
-            });
-          } catch (switchErr) {
-            if (switchErr && switchErr.code === 4902) {
-              await window.ethereum.request({
-                method: "wallet_addEthereumChain",
-                params: [{
-                  chainId: CHAIN_HEX,
-                  chainName: "Polygon Mainnet",
-                  nativeCurrency: { name: "POL", symbol: "POL", decimals: 18 },
-                  rpcUrls: ["https://polygon-rpc.com"],
-                  blockExplorerUrls: ["https://polygonscan.com"]
-                }]
-              });
-            } else {
-              throw switchErr;
-            }
-          }
+      const baseUnits = toBaseUnits(amount, token.decimals).toString();
+      const eip681 = `ethereum:${token.address}@${net.chainIdDec}/transfer?address=${RECIPIENT}&uint256=${baseUnits}`;
 
-          const txHash = await window.ethereum.request({
-            method: "eth_sendTransaction",
+      document.getElementById("deepLinkBtn").href = eip681;
+      document.getElementById("qrImage").src =
+        `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=4&data=${encodeURIComponent(eip681)}`;
+    }
+
+    function encodeERC20Transfer(to, amountBigInt) {
+      const selector = "0xa9059cbb";
+      const cleanTo = to.toLowerCase().replace("0x", "").padStart(64, "0");
+      const amountHex = amountBigInt.toString(16).padStart(64, "0");
+      return selector + cleanTo + amountHex;
+    }
+
+    async function ensureNetwork(provider, net) {
+      try {
+        await provider.request({
+          method: "wallet_switchEthereumChain",
+          params: [{ chainId: net.chainIdHex }]
+        });
+      } catch (err) {
+        if (err.code === 4902) {
+          await provider.request({
+            method: "wallet_addEthereumChain",
             params: [{
-              from: accounts[0],
-              to: USDC_CONTRACT,
-              data: encodeErc20Transfer(DESTINATION, amountUnits)
+              chainId: net.chainIdHex,
+              chainName: net.name,
+              nativeCurrency: net.nativeCurrency,
+              rpcUrls: net.rpcUrls,
+              blockExplorerUrls: [net.explorer]
             }]
           });
+        } else {
+          throw err;
+        }
+      }
+    }
 
-          document.getElementById("txHashInput").value = txHash;
-          setStatus("Transaction sent! Hash: " + txHash, false);
-        } catch (err) {
-          setStatus("Payment cancelled or failed: " + (err && err.message ? err.message : String(err)), true);
-        }
-      });
+    document.getElementById("web3PayBtn").addEventListener("click", async () => {
+      const provider = window.ethereum;
+      if (!provider) {
+        setStatus(
+          "info",
+          "No browser wallet detected. Tap <strong>Open in Mobile Wallet App</strong> below, or open this link inside MetaMask / Trust Wallet browser."
+        );
+        return;
+      }
 
-      document.getElementById("copyTxBtn").addEventListener("click", async () => {
-        const h = document.getElementById("txHashInput").value.trim();
-        if (!h) {
-          setStatus("No transaction hash in the field yet.", true);
-          return;
-        }
-        try {
-          await navigator.clipboard.writeText(h);
-          setStatus("Transaction hash copied.", false);
-        } catch (_) {
-          setStatus("Select and copy the hash manually.", true);
-        }
-      });
-    })();
+      const net = NETWORKS[networkSelect.value];
+      const tokenKey = tokenSelect.value;
+      const token = net.tokens[tokenKey];
+
+      try {
+        setStatus("info", "Connecting to wallet...");
+        const accounts = await provider.request({ method: "eth_requestAccounts" });
+        const from = accounts[0];
+
+        setStatus("info", `Switching network to ${net.name}...`);
+        await ensureNetwork(provider, net);
+
+        const baseUnits = toBaseUnits(amount, token.decimals);
+        const data = encodeERC20Transfer(RECIPIENT, baseUnits);
+
+        setStatus("info", `Confirm the ${amount.toFixed(2)} ${tokenKey} transfer in your wallet...`);
+        const txHash = await provider.request({
+          method: "eth_sendTransaction",
+          params: [{
+            from,
+            to: token.address,
+            data,
+            value: "0x0"
+          }]
+        });
+
+        setStatus(
+          "success",
+          `Payment submitted! <a href="${net.explorer}/tx/${txHash}" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline;">View on ${net.name} Explorer</a>`
+        );
+      } catch (err) {
+        const msg = err && err.message ? err.message : "Transaction cancelled or failed.";
+        setStatus("error", msg);
+      }
+    });
+
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(RECIPIENT);
+        const btn = document.getElementById("copyBtn");
+        btn.textContent = "Copied!";
+        setTimeout(() => (btn.textContent = "Copy"), 2000);
+      } catch {
+        setStatus("info", `Copy address manually: <strong>${RECIPIENT}</strong>`);
+      }
+    });
+
+    networkSelect.addEventListener("change", updateUI);
+    tokenSelect.addEventListener("change", updateUI);
+    updateUI();
   </script>
 </body>
 </html>
