@@ -15,6 +15,7 @@
       --accent: #3b82f6;
       --accent-hover: #2563eb;
       --success: #10b981;
+      --warning: #f59e0b;
       --danger: #ef4444;
     }
 
@@ -33,7 +34,7 @@
 
     .container {
       width: 100%;
-      max-width: 460px;
+      max-width: 470px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 20px;
@@ -43,7 +44,7 @@
 
     .header {
       text-align: center;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .badge {
@@ -74,7 +75,7 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 16px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .amount-row {
@@ -136,12 +137,47 @@
     }
 
     select:focus { border-color: var(--accent); }
+    select:disabled { opacity: 0.7; cursor: not-allowed; }
+
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 16px;
+    }
+
+    .mode-tab {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mode-tab.active {
+      background: var(--surface);
+      color: #fff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
 
     .actions {
       display: flex;
       flex-direction: column;
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
+    }
+
+    .wallet-shortcuts {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
     }
 
     .btn {
@@ -155,8 +191,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      text-align: center;
       text-decoration: none;
-      transition: transform 0.08s ease, background 0.15s ease;
+      transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
     }
 
     .btn:active { transform: scale(0.99); }
@@ -168,14 +205,17 @@
 
     .btn-primary:hover { background: var(--accent-hover); }
 
-    .btn-secondary {
+    .btn-chip {
       background: var(--surface);
       color: var(--text);
       border: 1px solid var(--border);
-      font-size: 14px;
+      border-radius: 10px;
+      padding: 10px 8px;
+      font-size: 12.5px;
+      font-weight: 600;
     }
 
-    .btn-secondary:hover { border-color: #64748b; }
+    .btn-chip:hover { border-color: #64748b; }
 
     .status-banner {
       display: none;
@@ -208,13 +248,38 @@
       color: #fca5a5;
     }
 
+    .exchange-guide {
+      display: none;
+      background: rgba(59, 130, 246, 0.08);
+      border: 1px solid rgba(59, 130, 246, 0.28);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .exchange-guide h3 {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #93c5fd;
+      margin-bottom: 8px;
+    }
+
+    .exchange-guide ol {
+      padding-left: 18px;
+      color: #e2e8f0;
+    }
+
+    .exchange-guide li { margin-bottom: 5px; }
+
     .divider {
       display: flex;
       align-items: center;
       text-align: center;
       color: var(--muted);
-      font-size: 12px;
-      margin: 18px 0;
+      font-size: 11.5px;
+      margin: 16px 0;
     }
 
     .divider::before,
@@ -244,8 +309,8 @@
 
     .qr-wrap img {
       display: block;
-      width: 170px;
-      height: 170px;
+      width: 165px;
+      height: 165px;
     }
 
     .address-label {
@@ -311,7 +376,7 @@
     <div class="header">
       <div class="badge">Direct Stablecoin Settlement</div>
       <h1>Complete Your Payment</h1>
-      <p class="subtitle">Select network & token to pay directly from your wallet</p>
+      <p class="subtitle">Choose your preferred network, token & payment method</p>
     </div>
 
     <div class="summary-box">
@@ -337,10 +402,12 @@
       <div>
         <label class="field-label" for="networkSelect">Network</label>
         <select id="networkSelect">
-          <option value="polygon" selected>Polygon (Recommended)</option>
+          <option value="polygon" selected>Polygon (POS)</option>
           <option value="arbitrum">Arbitrum One</option>
           <option value="base">Base</option>
-          <option value="bsc">BNB Smart Chain</option>
+          <option value="bsc">BNB Smart Chain (BEP-20)</option>
+          <option value="optimism">Optimism</option>
+          <option value="avalanche">Avalanche C-Chain</option>
           <option value="ethereum">Ethereum (ERC-20)</option>
         </select>
       </div>
@@ -353,18 +420,31 @@
       </div>
     </div>
 
-    <div id="statusBanner" class="status-banner"></div>
-
-    <div class="actions">
-      <button type="button" class="btn btn-primary" id="web3PayBtn">
-        Pay Directly with Wallet
-      </button>
-      <a class="btn btn-secondary" id="deepLinkBtn" href="#">
-        Open in Mobile Wallet App
-      </a>
+    <div class="mode-tabs">
+      <button type="button" class="mode-tab active" id="tabWallet">Web3 / Mobile Wallet</button>
+      <button type="button" class="mode-tab" id="tabExchange">Pay from Exchange</button>
     </div>
 
-    <div class="divider"><span>OR SCAN / TRANSFER MANUALLY</span></div>
+    <div id="statusBanner" class="status-banner"></div>
+
+    <div id="walletSection">
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="web3PayBtn">
+          Pay Directly with Wallet
+        </button>
+        <div class="wallet-shortcuts">
+          <a class="btn btn-chip" id="trustLinkBtn" href="#" target="_blank" rel="noopener">Trust Wallet</a>
+          <a class="btn btn-chip" id="metamaskLinkBtn" href="#" target="_blank" rel="noopener">MetaMask</a>
+          <a class="btn btn-chip" id="eip681Btn" href="#">Other Wallet</a>
+        </div>
+      </div>
+      <div class="divider"><span>OR SCAN QR / COPY ADDRESS</span></div>
+    </div>
+
+    <div id="exchangeSection" class="exchange-guide">
+      <h3>Exchange Withdrawal Instructions (Binance, Bybit, Kraken, etc.)</h3>
+      <ol id="exchangeSteps"></ol>
+    </div>
 
     <div class="manual-box">
       <div class="qr-wrap">
@@ -376,7 +456,7 @@
         <button type="button" class="copy-btn" id="copyBtn">Copy</button>
       </div>
       <div class="warning-note" id="networkWarning">
-        Send exact amount in <strong>USDC</strong> exclusively on the <strong>Polygon</strong> network.
+        Send exact amount in <strong>USDC</strong> exclusively on the <strong>Polygon (POS)</strong> network.
       </div>
     </div>
 
@@ -391,8 +471,10 @@
     const NETWORKS = {
       polygon: {
         name: "Polygon (POS)",
+        exchangeLabel: "Polygon (MATIC/POL)",
         chainIdHex: "0x89",
         chainIdDec: 137,
+        trustCoinId: 966,
         rpcUrls: ["https://polygon-rpc.com/"],
         nativeCurrency: { name: "POL", symbol: "POL", decimals: 18 },
         explorer: "https://polygonscan.com",
@@ -403,8 +485,10 @@
       },
       arbitrum: {
         name: "Arbitrum One",
+        exchangeLabel: "Arbitrum One",
         chainIdHex: "0xa4b1",
         chainIdDec: 42161,
+        trustCoinId: 42161,
         rpcUrls: ["https://arb1.arbitrum.io/rpc"],
         nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 },
         explorer: "https://arbiscan.io",
@@ -415,8 +499,10 @@
       },
       base: {
         name: "Base",
+        exchangeLabel: "Base",
         chainIdHex: "0x2105",
         chainIdDec: 8453,
+        trustCoinId: 8453,
         rpcUrls: ["https://mainnet.base.org"],
         nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 },
         explorer: "https://basescan.org",
@@ -426,9 +512,11 @@
         }
       },
       bsc: {
-        name: "BNB Smart Chain",
+        name: "BNB Smart Chain (BEP-20)",
+        exchangeLabel: "BNB Smart Chain (BEP20)",
         chainIdHex: "0x38",
         chainIdDec: 56,
+        trustCoinId: 20000714,
         rpcUrls: ["https://bsc-dataseed.binance.org/"],
         nativeCurrency: { name: "BNB", symbol: "BNB", decimals: 18 },
         explorer: "https://bscscan.com",
@@ -437,10 +525,40 @@
           USDT: { address: "0x55d398326f99059fF775485246999027B3197955", decimals: 18 }
         }
       },
+      optimism: {
+        name: "Optimism",
+        exchangeLabel: "Optimism (OP Mainnet)",
+        chainIdHex: "0xa",
+        chainIdDec: 10,
+        trustCoinId: 10,
+        rpcUrls: ["https://mainnet.optimism.io"],
+        nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 },
+        explorer: "https://optimistic.etherscan.io",
+        tokens: {
+          USDC: { address: "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85", decimals: 6 },
+          USDT: { address: "0x94b008aA00579c1307B0EF2c499aD98a8ce58e58", decimals: 6 }
+        }
+      },
+      avalanche: {
+        name: "Avalanche C-Chain",
+        exchangeLabel: "AVAX C-Chain",
+        chainIdHex: "0xa86a",
+        chainIdDec: 43114,
+        trustCoinId: 9005,
+        rpcUrls: ["https://api.avax.network/ext/bc/C/rpc"],
+        nativeCurrency: { name: "Avalanche", symbol: "AVAX", decimals: 18 },
+        explorer: "https://snowtrace.io",
+        tokens: {
+          USDC: { address: "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E", decimals: 6 },
+          USDT: { address: "0x9702230A8Ea53601f5cD2dc00fDBc13d4dF4A8c7", decimals: 6 }
+        }
+      },
       ethereum: {
         name: "Ethereum (ERC-20)",
+        exchangeLabel: "Ethereum (ERC20)",
         chainIdHex: "0x1",
         chainIdDec: 1,
+        trustCoinId: 60,
         rpcUrls: ["https://rpc.ankr.com/eth"],
         nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 },
         explorer: "https://etherscan.io",
@@ -458,18 +576,40 @@
     const email = params.get("email") || "";
     const initialToken = (params.get("token") || "").toUpperCase();
     const initialNet = (params.get("network") || "").toLowerCase();
+    const lockSelection = params.get("lock") === "1";
 
     const networkSelect = document.getElementById("networkSelect");
     const tokenSelect = document.getElementById("tokenSelect");
     const statusBanner = document.getElementById("statusBanner");
+    const web3PayBtn = document.getElementById("web3PayBtn");
 
     if (NETWORKS[initialNet]) networkSelect.value = initialNet;
     if (initialToken === "USDC" || initialToken === "USDT") tokenSelect.value = initialToken;
+    if (lockSelection) {
+      networkSelect.disabled = true;
+      tokenSelect.disabled = true;
+    }
 
     document.getElementById("displayRef").textContent = ref;
     if (email) {
       document.getElementById("emailRow").style.display = "flex";
       document.getElementById("displayEmail").textContent = email;
+    }
+
+    function detectInjectedWalletName() {
+      const eth = window.ethereum;
+      if (!eth) return null;
+      if (eth.isRabby) return "Rabby Wallet";
+      if (eth.isTrust || eth.isTrustWallet) return "Trust Wallet";
+      if (eth.isCoinbaseWallet) return "Coinbase Wallet";
+      if (eth.isOkxWallet || window.okxwallet) return "OKX Wallet";
+      if (eth.isMetaMask) return "MetaMask";
+      return "Browser Wallet";
+    }
+
+    const detectedWallet = detectInjectedWalletName();
+    if (detectedWallet) {
+      web3PayBtn.textContent = `Pay with ${detectedWallet}`;
     }
 
     function toBaseUnits(val, decimals) {
@@ -482,6 +622,11 @@
     function setStatus(type, html) {
       statusBanner.className = "status-banner status-" + type;
       statusBanner.innerHTML = html;
+    }
+
+    function clearStatus() {
+      statusBanner.className = "status-banner";
+      statusBanner.innerHTML = "";
     }
 
     function updateUI() {
@@ -503,11 +648,45 @@
 
       const baseUnits = toBaseUnits(amount, token.decimals).toString();
       const eip681 = `ethereum:${token.address}@${net.chainIdDec}/transfer?address=${RECIPIENT}&uint256=${baseUnits}`;
+      const trustAsset = `c${net.trustCoinId}_t${token.address}`;
+      const trustLink = `https://link.trustwallet.com/send?coin=${net.trustCoinId}&address=${RECIPIENT}&amount=${amount.toFixed(2)}&asset=${encodeURIComponent(trustAsset)}`;
+      const metamaskLink = `https://link.metamask.io/send/${token.address}@${net.chainIdDec}/transfer?address=${RECIPIENT}&uint256=${baseUnits}`;
 
-      document.getElementById("deepLinkBtn").href = eip681;
+      document.getElementById("trustLinkBtn").href = trustLink;
+      document.getElementById("metamaskLinkBtn").href = metamaskLink;
+      document.getElementById("eip681Btn").href = eip681;
+
       document.getElementById("qrImage").src =
         `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=4&data=${encodeURIComponent(eip681)}`;
+
+      document.getElementById("exchangeSteps").innerHTML = `
+        <li>Open <strong>Withdraw &rarr; Crypto</strong> in your exchange and select <strong>${tokenKey}</strong>.</li>
+        <li>Paste the recipient address below and choose network: <strong>${net.exchangeLabel}</strong>.</li>
+        <li><strong>No Memo / Tag required</strong> (leave blank if optional).</li>
+        <li>Ensure the net received amount equals <strong>${formattedAmount} ${tokenKey}</strong> after exchange withdrawal fees.</li>
+      `;
     }
+
+    const tabWallet = document.getElementById("tabWallet");
+    const tabExchange = document.getElementById("tabExchange");
+    const walletSection = document.getElementById("walletSection");
+    const exchangeSection = document.getElementById("exchangeSection");
+
+    tabWallet.addEventListener("click", () => {
+      tabWallet.classList.add("active");
+      tabExchange.classList.remove("active");
+      walletSection.style.display = "block";
+      exchangeSection.style.display = "none";
+      clearStatus();
+    });
+
+    tabExchange.addEventListener("click", () => {
+      tabExchange.classList.add("active");
+      tabWallet.classList.remove("active");
+      walletSection.style.display = "none";
+      exchangeSection.style.display = "block";
+      clearStatus();
+    });
 
     function encodeERC20Transfer(to, amountBigInt) {
       const selector = "0xa9059cbb";
@@ -540,12 +719,12 @@
       }
     }
 
-    document.getElementById("web3PayBtn").addEventListener("click", async () => {
+    web3PayBtn.addEventListener("click", async () => {
       const provider = window.ethereum;
       if (!provider) {
         setStatus(
           "info",
-          "No browser wallet detected. Tap <strong>Open in Mobile Wallet App</strong> below, or open this link inside MetaMask / Trust Wallet browser."
+          "No browser wallet detected here. Tap <strong>Trust Wallet</strong>, <strong>MetaMask</strong>, or <strong>Other Wallet</strong> below to launch your mobile wallet app."
         );
         return;
       }
@@ -555,7 +734,7 @@
       const token = net.tokens[tokenKey];
 
       try {
-        setStatus("info", "Connecting to wallet...");
+        setStatus("info", `Connecting to ${detectedWallet || "wallet"}...`);
         const accounts = await provider.request({ method: "eth_requestAccounts" });
         const from = accounts[0];
 
